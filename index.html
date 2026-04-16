@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bài 2 — To Be · Simple Present · Simple Past</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blue: #2563EB; --blue-light: #EFF6FF; --blue-mid: #BFDBFE;
+    --green: #059669; --green-light: #ECFDF5; --green-mid: #A7F3D0;
+    --red: #DC2626; --red-light: #FEF2F2; --red-mid: #FECACA;
+    --amber: #D97706; --amber-light: #FFFBEB; --amber-mid: #FDE68A;
+    --purple: #7C3AED; --purple-light: #F5F3FF;
+    --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+    --gray-400: #94A3B8; --gray-600: #475569; --gray-800: #1E293B;
+    --radius: 12px; --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #F0F4FF;
+    color: var(--gray-800);
+    min-height: 100vh;
+  }
+  /* ── TOP BANNER ── */
+  .banner {
+    background: linear-gradient(135deg, #1D4ED8 0%, #6D28D9 100%);
+    color: white; padding: 28px 20px 60px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .banner .lesson-tag {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 4px 14px; border-radius: 20px; font-size: 12px;
+    font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .banner h1 { font-size: 26px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+  .banner p { font-size: 14px; opacity: 0.85; }
+  /* ── CARD WRAPPER ── */
+  .container { max-width: 760px; margin: -36px auto 40px; padding: 0 16px; }
+  /* ── STUDENT INFO ── */
+  .info-card {
+    background: white; border-radius: var(--radius); padding: 20px 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 20px;
+    display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  }
+  .info-card label { font-size: 13px; font-weight: 700; color: var(--gray-600); display: block; margin-bottom: 4px; }
+  .info-group { flex: 1; min-width: 180px; }
+  .info-card input {
+    width: 100%; padding: 10px 14px; border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm); font-size: 14px; font-family: 'Nunito', sans-serif;
+    color: var(--gray-800); transition: border-color 0.2s;
+  }
+  .info-card input:focus { outline: none; border-color: var(--blue); }
+  /* ── PROGRESS ── */
+  .progress-wrap { margin-bottom: 6px; }
+  .progress-bar-bg { height: 6px; background: var(--gray-200); border-radius: 10px; overflow: hidden; margin-top: 6px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--purple)); border-radius: 10px; transition: width 0.4s ease; width: 0%; }
+  .progress-label { font-size: 12px; font-weight: 700; color: var(--gray-400); text-align: right; margin-top: 3px; }
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin: 28px 0 14px; padding: 14px 20px;
+    border-radius: var(--radius); font-weight: 800;
+  }
+  .section-header .icon { font-size: 22px; }
+  .section-header .sec-info h2 { font-size: 16px; margin-bottom: 1px; }
+  .section-header .sec-info p { font-size: 12px; opacity: 0.75; font-weight: 600; }
+  .sec-tobe { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); color: #4C1D95; }
+  .sec-present { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); color: #1E3A8A; }
+  .sec-past { background: linear-gradient(135deg, #DCFCE7, #BBF7D0); color: #14532D; }
+  /* ── THEORY BOX ── */
+  .theory-box {
+    background: white; border-radius: var(--radius); padding: 18px 20px;
+    margin-bottom: 16px; border-left: 4px solid var(--blue);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .theory-box h3 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); margin-bottom: 10px; }
+  .theory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+  .theory-cell { background: var(--blue-light); border-radius: var(--radius-sm); padding: 8px 12px; }
+  .theory-cell .sub { font-size: 11px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; }
+  .theory-cell .val { font-size: 14px; font-weight: 700; color: var(--blue); font-family: 'Space Mono', monospace; }
+  .theory-cell .ex { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+  .theory-box.purple { border-left-color: var(--purple); }
+  .theory-box.purple h3 { color: var(--purple); }
+  .theory-box.purple .theory-cell { background: var(--purple-light); }
+  .theory-box.purple .theory-cell .val { color: var(--purple); }
+  .theory-box.green { border-left-color: var(--green); }
+  .theory-box.green h3 { color: var(--green); }
+  .theory-box.green .theory-cell { background: var(--green-light); }
+  .theory-box.green .theory-cell .val { color: var(--green); }
+  /* ── Q CARD ── */
+  .q-card {
+    background: white; border-radius: var(--radius); padding: 18px 20px;
+    margin-bottom: 10px; border: 2px solid transparent;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: border-color 0.3s, background 0.3s;
+  }
+  .q-card.correct { border-color: var(--green); background: var(--green-light); }
+  .q-card.wrong { border-color: var(--red); background: var(--red-light); }
+  .q-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .q-badge {
+    font-size: 11px; font-weight: 800; padding: 2px 10px;
+    border-radius: 20px; font-family: 'Space Mono', monospace;
+  }
+  .badge-mc { background: var(--amber-mid); color: #78350F; }
+  .badge-fill { background: var(--blue-mid); color: #1E3A8A; }
+  .badge-tf { background: var(--green-mid); color: #14532D; }
+  .badge-reorder { background: #E9D5FF; color: #4C1D95; }
+  .q-num { font-size: 12px; font-weight: 700; color: var(--gray-400); font-family: 'Space Mono', monospace; }
+  .q-text { font-size: 15px; color: var(--gray-800); line-height: 1.7; margin-bottom: 12px; }
+  .blank-span {
+    display: inline-block; border-bottom: 2.5px solid var(--blue);
+    min-width: 90px; text-align: center; font-weight: 700;
+    color: var(--blue); padding: 0 4px;
+  }
+  /* MC options */
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-btn {
+    padding: 7px 18px; border: 2px solid var(--gray-200);
+    border-radius: 30px; font-size: 14px; font-weight: 600;
+    font-family: 'Nunito', sans-serif; background: white;
+    cursor: pointer; transition: all 0.15s; color: var(--gray-800);
+  }
+  .opt-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .opt-btn.selected { border-color: var(--blue); background: var(--blue); color: white; }
+  .opt-btn.correct-ans { border-color: var(--green); background: var(--green); color: white; }
+  .opt-btn.wrong-ans { border-color: var(--red); background: var(--red); color: white; }
+  .opt-btn:disabled { cursor: default; }
+  /* Fill input */
+  .fill-input {
+    padding: 8px 14px; border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm); font-size: 14px;
+    font-family: 'Nunito', sans-serif; color: var(--gray-800);
+    min-width: 160px; transition: border-color 0.2s; background: white;
+  }
+  .fill-input:focus { outline: none; border-color: var(--blue); }
+  .fill-input.correct-input { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 700; }
+  .fill-input.wrong-input { border-color: var(--red); background: var(--red-light); }
+  /* True/False */
+  .tf-opts { display: flex; gap: 10px; }
+  .tf-btn {
+    padding: 7px 24px; border: 2px solid var(--gray-200);
+    border-radius: 30px; font-size: 14px; font-weight: 700;
+    font-family: 'Nunito', sans-serif; background: white;
+    cursor: pointer; transition: all 0.15s; color: var(--gray-800);
+  }
+  .tf-btn:hover { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
+  .tf-btn.selected { border-color: var(--blue); background: var(--blue); color: white; }
+  .tf-btn.correct-ans { border-color: var(--green); background: var(--green); color: white; }
+  .tf-btn.wrong-ans { border-color: var(--red); background: var(--red); color: white; }
+  .tf-btn:disabled { cursor: default; }
+  /* Reorder */
+  .reorder-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .word-chip {
+    padding: 5px 12px; background: var(--gray-100); border: 2px solid var(--gray-200);
+    border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s; color: var(--gray-800); font-family: 'Space Mono', monospace;
+  }
+  .word-chip:hover { border-color: var(--purple); background: var(--purple-light); color: var(--purple); }
+  .word-chip.used { opacity: 0.3; cursor: default; pointer-events: none; }
+  .answer-slots { min-height: 38px; border: 2px dashed var(--gray-200); border-radius: var(--radius-sm); padding: 6px 10px; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .answer-slots.has-words { border-color: var(--blue); }
+  .slot-chip {
+    padding: 4px 10px; background: var(--blue); color: white;
+    border-radius: 20px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: 'Space Mono', monospace;
+  }
+  .slot-chip:hover { background: var(--red); }
+  .reorder-hint { font-size: 12px; color: var(--gray-400); }
+  /* Feedback */
+  .fb { font-size: 13px; margin-top: 10px; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-sm); display: none; }
+  .fb.show { display: block; }
+  .fb.ok { background: var(--green-mid); color: #064E3B; }
+  .fb.err { background: var(--red-mid); color: #7F1D1D; }
+  /* SUBMIT BTN */
+  .submit-area { text-align: center; margin: 28px 0 0; }
+  .btn-submit {
+    padding: 14px 48px; background: linear-gradient(135deg, #2563EB, #7C3AED);
+    color: white; border: none; border-radius: 40px; font-size: 16px;
+    font-weight: 800; font-family: 'Nunito', sans-serif;
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.4); }
+  .btn-submit:disabled { background: var(--gray-200); color: var(--gray-400); box-shadow: none; transform: none; cursor: not-allowed; }
+  /* SCORE BANNER */
+  .score-card {
+    display: none; margin-top: 24px; background: white;
+    border-radius: var(--radius); padding: 28px 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center;
+  }
+  .score-card.show { display: block; }
+  .score-ring {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: linear-gradient(135deg, #2563EB, #7C3AED);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; margin: 0 auto 16px; color: white;
+  }
+  .score-ring .num { font-size: 28px; font-weight: 800; line-height: 1; }
+  .score-ring .denom { font-size: 13px; font-weight: 600; opacity: 0.8; }
+  .score-grade { font-size: 20px; font-weight: 800; color: var(--gray-800); margin-bottom: 6px; }
+  .score-pct { font-size: 14px; color: var(--gray-400); font-weight: 600; }
+  .status-msg { font-size: 13px; font-weight: 700; margin-top: 12px; padding: 8px 16px; border-radius: var(--radius-sm); display: inline-block; }
+  .status-msg.sending { background: var(--amber-light); color: var(--amber); }
+  .status-msg.ok { background: var(--green-light); color: var(--green); }
+  .status-msg.err { background: var(--red-light); color: var(--red); }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="lesson-tag">📚 English — Bài 2</div>
+  <h1>To Be · Simple Present · Simple Past</h1>
+  <p>Ôn tập 3 chủ điểm ngữ pháp quan trọng · 36 câu hỏi</p>
+</div>
+
+<div class="container">
+  <!-- Student Info -->
+  <div class="info-card">
+    <div class="info-group">
+      <label>Họ và tên học sinh</label>
+      <input id="student-name" type="text" placeholder="Nguyễn Văn A..." />
+    </div>
+    <div class="info-group">
+      <label>Lớp</label>
+      <input id="student-class" type="text" placeholder="6A1..." />
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div>
+    <div class="progress-label" id="prog-label">0 / 36 câu</div>
+  </div>
+
+  <!-- ═══════════════════ PHẦN A: TO BE ═══════════════════ -->
+  <div class="section-header sec-tobe">
+    <span class="icon">🔵</span>
+    <div class="sec-info">
+      <h2>Phần A — Động từ TO BE</h2>
+      <p>am · is · are · was · were · 12 câu</p>
+    </div>
+  </div>
+
+  <div class="theory-box purple">
+    <h3>📌 Ôn lý thuyết nhanh — TO BE</h3>
+    <div class="theory-grid">
+      <div class="theory-cell"><div class="sub">Hiện tại</div><div class="val">I → am</div><div class="ex">I am a student.</div></div>
+      <div class="theory-cell"><div class="sub">Hiện tại</div><div class="val">He/She/It → is</div><div class="ex">She is happy.</div></div>
+      <div class="theory-cell"><div class="sub">Hiện tại</div><div class="val">You/We/They → are</div><div class="ex">They are friends.</div></div>
+      <div class="theory-cell"><div class="sub">Quá khứ</div><div class="val">I/He/She/It → was</div><div class="ex">He was tired.</div></div>
+      <div class="theory-cell"><div class="sub">Quá khứ</div><div class="val">You/We/They → were</div><div class="ex">We were late.</div></div>
+      <div class="theory-cell"><div class="sub">Phủ định</div><div class="val">am/is/are + not</div><div class="ex">She is not here.</div></div>
+    </div>
+  </div>
+
+  <div id="section-a"></div>
+
+  <!-- ═══════════════════ PHẦN B: SIMPLE PRESENT ═══════════════════ -->
+  <div class="section-header sec-present">
+    <span class="icon">🟢</span>
+    <div class="sec-info">
+      <h2>Phần B — Simple Present</h2>
+      <p>Thì hiện tại đơn · 12 câu</p>
+    </div>
+  </div>
+
+  <div class="theory-box">
+    <h3>📌 Ôn lý thuyết nhanh — Simple Present</h3>
+    <div class="theory-grid">
+      <div class="theory-cell"><div class="sub">Khẳng định</div><div class="val">S + V(s/es)</div><div class="ex">She goes to school.</div></div>
+      <div class="theory-cell"><div class="sub">Phủ định</div><div class="val">S + don't/doesn't + V</div><div class="ex">He doesn't eat fish.</div></div>
+      <div class="theory-cell"><div class="sub">Nghi vấn</div><div class="val">Do/Does + S + V?</div><div class="ex">Does she like coffee?</div></div>
+      <div class="theory-cell"><div class="sub">Thêm -s/-es</div><div class="val">He/She/It</div><div class="ex">watch→watches, go→goes</div></div>
+      <div class="theory-cell"><div class="sub">Dấu hiệu</div><div class="val">every day/week</div><div class="ex">always, usually, often</div></div>
+      <div class="theory-cell"><div class="sub">Dấu hiệu</div><div class="val">never, sometimes</div><div class="ex">on Mondays...</div></div>
+    </div>
+  </div>
+
+  <div id="section-b"></div>
+
+  <!-- ═══════════════════ PHẦN C: SIMPLE PAST ═══════════════════ -->
+  <div class="section-header sec-past">
+    <span class="icon">🟡</span>
+    <div class="sec-info">
+      <h2>Phần C — Simple Past</h2>
+      <p>Thì quá khứ đơn · 12 câu</p>
+    </div>
+  </div>
+
+  <div class="theory-box green">
+    <h3>📌 Ôn lý thuyết nhanh — Simple Past</h3>
+    <div class="theory-grid">
+      <div class="theory-cell"><div class="sub">Khẳng định</div><div class="val">S + V-ed / V2</div><div class="ex">She visited her friend.</div></div>
+      <div class="theory-cell"><div class="sub">Phủ định</div><div class="val">S + didn't + V</div><div class="ex">He didn't come.</div></div>
+      <div class="theory-cell"><div class="sub">Nghi vấn</div><div class="val">Did + S + V?</div><div class="ex">Did you see him?</div></div>
+      <div class="theory-cell"><div class="sub">Bất quy tắc</div><div class="val">go→went, see→saw</div><div class="ex">have→had, eat→ate</div></div>
+      <div class="theory-cell"><div class="sub">Dấu hiệu</div><div class="val">yesterday, last night</div><div class="ex">last week/month/year</div></div>
+      <div class="theory-cell"><div class="sub">Dấu hiệu</div><div class="val">ago, in 2020</div><div class="ex">this morning (đã qua)</div></div>
+    </div>
+  </div>
+
+  <div id="section-c"></div>
+
+  <!-- SUBMIT -->
+  <div class="submit-area">
+    <button class="btn-submit" id="btn-submit" onclick="submitQuiz()">✉️ Nộp bài &amp; Gửi kết quả cho giáo viên</button>
+  </div>
+
+  <!-- SCORE -->
+  <div class="score-card" id="score-card">
+    <div class="score-ring">
+      <div class="num" id="sc-num">—</div>
+      <div class="denom" id="sc-denom">/ 36</div>
+    </div>
+    <div class="score-grade" id="sc-grade"></div>
+    <div class="score-pct" id="sc-pct"></div>
+    <div id="sc-status"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+const EMAILJS_SERVICE_ID = "service_t9g78ej";
+const EMAILJS_TEMPLATE_ID = "template_98rw5gw";
+const EMAILJS_PUBLIC_KEY  = "KptyAfD7arvT5n8zS";
+const TEACHER_EMAIL       = "congkhanh.work@gmail.com";
+
+/* ─── QUESTION DATA ─── */
+const data = {
+  a: {
+    id: "a", label: "section-a",
+    questions: [
+      // MC
+      { id:"a1",  type:"mc",   text:'She ___ a nurse at the local hospital.',         opts:["am","is","are","be"],            ans:"is" },
+      { id:"a2",  type:"mc",   text:'I ___ very excited about the school trip.',       opts:["am","is","are","was"],           ans:"am" },
+      { id:"a3",  type:"mc",   text:'They ___ in the library right now.',              opts:["am","is","are","were"],          ans:"are" },
+      { id:"a4",  type:"mc",   text:'My brother ___ sick yesterday.',                  opts:["is","are","was","were"],         ans:"was" },
+      { id:"a5",  type:"mc",   text:'We ___ late for the movie last Saturday.',        opts:["am","is","are","were"],          ans:"were" },
+      // TF
+      { id:"a6",  type:"tf",   text:'"He are a good teacher." — Câu này đúng hay sai?', stmt:"He are a good teacher.", ans:"F", explain:"Đáp án đúng: He IS a good teacher. (He → is)" },
+      { id:"a7",  type:"tf",   text:'"They was tired after school." — Câu này đúng hay sai?', stmt:"They was tired after school.", ans:"F", explain:"Đáp án đúng: They WERE tired. (They → were)" },
+      { id:"a8",  type:"tf",   text:'"I am 12 years old." — Câu này đúng hay sai?', stmt:"I am 12 years old.", ans:"T", explain:"Đúng! I → am." },
+      // FILL
+      { id:"a9",  type:"fill", text:'The weather ___ (be) very hot last summer.',     ans:"was" },
+      { id:"a10", type:"fill", text:'My parents ___ (be) teachers.',                  ans:"are" },
+      { id:"a11", type:"fill", text:'___ you a student at this school?',              ans:"Are" },
+      { id:"a12", type:"fill", text:'He ___ (not / be) at home when I called.',       ans:"was not" },
+    ]
+  },
+  b: {
+    id: "b", label: "section-b",
+    questions: [
+      // MC
+      { id:"b1",  type:"mc",   text:'She ___ to the gym every Monday.',               opts:["go","goes","went","going"],       ans:"goes" },
+      { id:"b2",  type:"mc",   text:'My cat ___ fish and milk.',                      opts:["love","loves","loved","loving"],  ans:"loves" },
+      { id:"b3",  type:"mc",   text:'They ___ not play video games on school days.',  opts:["do","does","did","is"],           ans:"do" },
+      { id:"b4",  type:"mc",   text:'___ your sister speak any foreign languages?',   opts:["Do","Does","Did","Is"],           ans:"Does" },
+      { id:"b5",  type:"mc",   text:'The Earth ___ around the Sun.',                  opts:["move","moves","moved","moving"],  ans:"moves" },
+      // TF
+      { id:"b6",  type:"tf",   text:'"He don\'t like spicy food." — Đúng hay sai?', ans:"F", explain:"Đáp án đúng: He DOESN'T like. (He → doesn't)" },
+      { id:"b7",  type:"tf",   text:'"She watches TV every evening." — Đúng hay sai?', ans:"T", explain:"Đúng! She → watches (thêm -es)" },
+      // FILL
+      { id:"b8",  type:"fill", text:'My father ___ (read) the newspaper every morning.', ans:"reads" },
+      { id:"b9",  type:"fill", text:'We ___ (not / eat) breakfast on weekends.',          ans:"do not eat" },
+      { id:"b10", type:"fill", text:'___ (he / usually / walk) to school?',               ans:"Does he usually walk" },
+      { id:"b11", type:"fill", text:'The children ___ (play) in the park after school.',  ans:"play" },
+      // REORDER
+      { id:"b12", type:"reorder", text:'Sắp xếp các từ thành câu đúng:', words:["She","coffee","not","does","like"], ans:"She does not like coffee" },
+    ]
+  },
+  c: {
+    id: "c", label: "section-c",
+    questions: [
+      // MC
+      { id:"c1",  type:"mc",   text:'We ___ a great film at the cinema last weekend.', opts:["watch","watches","watched","watching"], ans:"watched" },
+      { id:"c2",  type:"mc",   text:'He ___ his keys and couldn\'t open the door.',   opts:["lose","loses","lost","losing"],         ans:"lost" },
+      { id:"c3",  type:"mc",   text:'___ she call you this morning?',                  opts:["Do","Does","Did","Was"],                ans:"Did" },
+      { id:"c4",  type:"mc",   text:'They ___ not arrive on time for the meeting.',    opts:["do","does","did","was"],                ans:"did" },
+      { id:"c5",  type:"mc",   text:'I ___ a wonderful dream last night.',             opts:["have","has","had","having"],            ans:"had" },
+      // TF
+      { id:"c6",  type:"tf",   text:'"She goed to the park yesterday." — Đúng hay sai?', ans:"F", explain:"Đáp án đúng: She WENT (go là bất quy tắc → went)" },
+      { id:"c7",  type:"tf",   text:'"Did you finish your homework?" — Đúng hay sai?', ans:"T", explain:"Đúng! Did + S + V nguyên mẫu." },
+      // FILL
+      { id:"c8",  type:"fill", text:'She ___ (visit) her grandmother last Sunday.',     ans:"visited" },
+      { id:"c9",  type:"fill", text:'They ___ (not / finish) their homework last night.', ans:"did not finish" },
+      { id:"c10", type:"fill", text:'He ___ (see) a rainbow after the rain yesterday.',  ans:"saw" },
+      { id:"c11", type:"fill", text:'My family ___ (travel) to Da Nang last summer.',    ans:"traveled" },
+      // REORDER
+      { id:"c12", type:"reorder", text:'Sắp xếp các từ thành câu đúng:', words:["yesterday","go","Did","school","she","to"], ans:"Did she go to school yesterday" },
+    ]
+  }
+};
+
+/* ─── STATE ─── */
+const answers = {};
+const reorderState = {};
+let submitted = false;
+const TOTAL = 36;
+
+/* ─── BUILD QUIZ ─── */
+function buildSection(secKey) {
+  const sec = data[secKey];
+  const el = document.getElementById(sec.label);
+  let html = "";
+  let absNum = (secKey === "a") ? 0 : (secKey === "b") ? 12 : 24;
+  sec.questions.forEach(q => {
+    absNum++;
+    let typeLabel = q.type === "mc" ? "Trắc nghiệm" : q.type === "fill" ? "Điền từ" : q.type === "tf" ? "Đúng/Sai" : "Sắp xếp";
+    let badgeClass = q.type === "mc" ? "badge-mc" : q.type === "fill" ? "badge-fill" : q.type === "tf" ? "badge-tf" : "badge-reorder";
+    let body = "";
+
+    if (q.type === "mc") {
+      const optsHTML = q.opts.map(o =>
+        `<button class="opt-btn" id="opt_${q.id}_${o}" onclick="pickMC('${q.id}','${o}',this)">${o}</button>`
+      ).join("");
+      body = `<div class="q-text">${q.text.replace("___","<span class='blank-span'>___</span>")}</div><div class="opts">${optsHTML}</div>`;
+    } else if (q.type === "tf") {
+      body = `<div class="q-text">${q.text}</div>
+        <div class="tf-opts">
+          <button class="tf-btn" id="tf_${q.id}_T" onclick="pickTF('${q.id}','T',this)">✔ Đúng</button>
+          <button class="tf-btn" id="tf_${q.id}_F" onclick="pickTF('${q.id}','F',this)">✘ Sai</button>
+        </div>`;
+    } else if (q.type === "fill") {
+      body = `<div class="q-text">${q.text.replace("___","<input class='fill-input' id='fill_${q.id}' placeholder='Điền vào đây...' oninput=\"trackFill('${q.id}')\" />")}</div>`;
+    } else if (q.type === "reorder") {
+      reorderState[q.id] = { selected: [], words: [...q.words] };
+      const chips = q.words.map((w,i) =>
+        `<span class="word-chip" id="chip_${q.id}_${i}" onclick="pickWord('${q.id}',${i},'${w}')">${w}</span>`
+      ).join("");
+      body = `<div class="q-text">${q.text}</div>
+        <div class="answer-slots" id="slots_${q.id}"></div>
+        <div class="reorder-wrap" id="chips_${q.id}">${chips}</div>
+        <div class="reorder-hint">Bấm vào từ để thêm vào câu. Bấm vào từ trong câu để xóa.</div>`;
+    }
+
+    html += `<div class="q-card" id="card_${q.id}">
+      <div class="q-top">
+        <span class="q-num">Câu ${absNum}</span>
+        <span class="q-badge ${badgeClass}">${typeLabel}</span>
+      </div>
+      ${body}
+      <div class="fb" id="fb_${q.id}"></div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+["a","b","c"].forEach(buildSection);
+
+/* ─── INTERACTIONS ─── */
+function updateProgress() {
+  const filled = Object.keys(answers).length;
+  document.getElementById("prog-fill").style.width = (filled / TOTAL * 100) + "%";
+  document.getElementById("prog-label").textContent = `${filled} / ${TOTAL} câu`;
+}
+
+function pickMC(qid, val, btn) {
+  if (submitted) return;
+  document.querySelectorAll(`[id^='opt_${qid}_']`).forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  answers[qid] = val;
+  updateProgress();
+}
+function pickTF(qid, val, btn) {
+  if (submitted) return;
+  document.querySelectorAll(`[id^='tf_${qid}_']`).forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  answers[qid] = val;
+  updateProgress();
+}
+function trackFill(qid) {
+  const el = document.getElementById("fill_" + qid);
+  answers[qid] = el ? el.value : "";
+  updateProgress();
+}
+function pickWord(qid, idx, word) {
+  if (submitted) return;
+  const st = reorderState[qid];
+  if (st.selected.includes(idx)) return;
+  st.selected.push(idx);
+  document.getElementById(`chip_${qid}_${idx}`).classList.add("used");
+  renderSlots(qid);
+  answers[qid] = st.selected.map(i => reorderState[qid].words[i]).join(" ");
+  updateProgress();
+}
+function removeSlot(qid, idx) {
+  if (submitted) return;
+  const st = reorderState[qid];
+  st.selected = st.selected.filter(i => i !== idx);
+  document.getElementById(`chip_${qid}_${idx}`).classList.remove("used");
+  renderSlots(qid);
+  answers[qid] = st.selected.map(i => st.words[i]).join(" ");
+  updateProgress();
+}
+function renderSlots(qid) {
+  const st = reorderState[qid];
+  const slotEl = document.getElementById("slots_" + qid);
+  slotEl.className = "answer-slots" + (st.selected.length ? " has-words" : "");
+  slotEl.innerHTML = st.selected.map(i =>
+    `<span class="slot-chip" onclick="removeSlot('${qid}',${i})">${st.words[i]} ✕</span>`
+  ).join("");
+}
+
+/* ─── NORMALIZE ─── */
+function norm(s) {
+  return (s||"").trim().toLowerCase()
+    .replace(/\s+/g," ")
+    .replace(/don't/,"do not").replace(/doesn't/,"does not").replace(/didn't/,"did not")
+    .replace(/wasn't/,"was not").replace(/weren't/,"were not")
+    .replace(/i'm/,"i am").replace(/\./g,"").replace(/\?/g,"");
+}
+
+/* ─── SUBMIT ─── */
+function submitQuiz() {
+  if (submitted) return;
+  const name = document.getElementById("student-name").value.trim();
+  const cls  = document.getElementById("student-class").value.trim();
+  if (!name || !cls) {
+    alert("Vui lòng nhập họ tên và lớp trước khi nộp bài!");
+    return;
+  }
+  submitted = true;
+  document.getElementById("btn-submit").disabled = true;
+
+  const allQ = [...data.a.questions, ...data.b.questions, ...data.c.questions];
+  let correct = 0;
+  const resultLines = [];
+
+  allQ.forEach((q, i) => {
+    let userAns = (q.type === "fill")
+      ? (document.getElementById("fill_" + q.id)?.value || "")
+      : (answers[q.id] || "");
+
+    const isCorrect = norm(userAns) === norm(q.answer || q.ans);
+    if (isCorrect) correct++;
+
+    const card = document.getElementById("card_" + q.id);
+    const fb   = document.getElementById("fb_" + q.id);
+    card.classList.add(isCorrect ? "correct" : "wrong");
+
+    if (q.type === "mc") {
+      document.querySelectorAll(`[id^='opt_${q.id}_']`).forEach(b => {
+        const v = b.id.replace(`opt_${q.id}_`,"");
+        if (v === q.ans) b.classList.add("correct-ans");
+        else if (v === userAns && !isCorrect) b.classList.add("wrong-ans");
+        b.classList.remove("selected"); b.disabled = true;
+      });
+    } else if (q.type === "tf") {
+      document.querySelectorAll(`[id^='tf_${q.id}_']`).forEach(b => {
+        const v = b.id.replace(`tf_${q.id}_`,"");
+        if (v === q.ans) b.classList.add("correct-ans");
+        else if (v === userAns && !isCorrect) b.classList.add("wrong-ans");
+        b.classList.remove("selected"); b.disabled = true;
+      });
+      if (q.explain) { fb.textContent = (isCorrect ? "✓ " : "✗ ") + q.explain; }
+    } else if (q.type === "fill") {
+      const el = document.getElementById("fill_" + q.id);
+      if (el) { el.disabled = true; el.classList.add(isCorrect ? "correct-input" : "wrong-input"); }
+    } else if (q.type === "reorder") {
+      const slotEl = document.getElementById("slots_" + q.id);
+      if (slotEl) slotEl.style.pointerEvents = "none";
+      document.querySelectorAll(`[id^='chip_${q.id}_']`).forEach(c => c.style.pointerEvents="none");
+    }
+
+    if (q.type !== "tf" || !q.explain) {
+      fb.textContent = isCorrect ? "✓ Đúng!" : `✗ Đáp án đúng: "${q.answer || q.ans}"`;
+    }
+    fb.className = "fb show " + (isCorrect ? "ok" : "err");
+
+    resultLines.push(`[${i+1}] ${q.text} | HS: "${userAns}" | Đúng: "${q.answer||q.ans}" | ${isCorrect?"✓":"✗"}`);
+  });
+
+  const pct  = Math.round(correct / TOTAL * 100);
+  const grade = pct >= 90 ? "Xuất sắc 🌟" : pct >= 75 ? "Khá 👍" : pct >= 50 ? "Trung bình 💪" : "Cần cố gắng thêm 📚";
+
+  const sc = document.getElementById("score-card");
+  document.getElementById("sc-num").textContent  = correct;
+  document.getElementById("sc-denom").textContent = `/ ${TOTAL}`;
+  document.getElementById("sc-grade").textContent = grade;
+  document.getElementById("sc-pct").textContent   = `${pct}% — ${correct} câu đúng / ${TOTAL} câu`;
+  sc.classList.add("show");
+  sc.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  sendEmail(name, cls, correct, pct, grade, resultLines.join("\n"));
+}
+
+function sendEmail(name, cls, correct, pct, grade, details) {
+  const statusEl = document.getElementById("sc-status");
+  statusEl.textContent = "⏳ Đang gửi kết quả đến giáo viên...";
+  statusEl.className = "status-msg sending";
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    to_email:       TEACHER_EMAIL,
+    student_name:   name,
+    student_class:  cls,
+    score:          `${correct}/${TOTAL}`,
+    percentage:     `${pct}%`,
+    grade:          grade,
+    quiz_title:     "Bài 2 — To Be / Simple Present / Simple Past",
+    result_details: details,
+    submitted_at:   new Date().toLocaleString("vi-VN")
+  }).then(() => {
+    statusEl.textContent = "✅ Đã gửi kết quả thành công đến giáo viên!";
+    statusEl.className = "status-msg ok";
+  }).catch(err => {
+    statusEl.textContent = "❌ Gửi thất bại. Kiểm tra lại EmailJS config.";
+    statusEl.className = "status-msg err";
+    console.error(err);
+  });
+}
+</script>
+</body>
+</html>
